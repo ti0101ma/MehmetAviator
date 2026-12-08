@@ -3,26 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MEHMET • VIP Analiz Terminali</title>
+  <title>MEHMET • TR Vivid Radar & Jackpot</title>
   <style>
     :root {
-      --bg-base: #070709;
-      --bg-elevated: #101014;
-      --bg-card: #16161d;
-      --bg-subtle: #1e1e27;
-      --gold-primary: #eab308;
-      --gold-light: #fde047;
-      --gold-glow: rgba(234, 179, 8, 0.18);
-      --emerald: #10b981;
-      --emerald-glow: rgba(16, 185, 129, 0.18);
-      --danger: #f43f5e;
-      --text-main: #fafafa;
-      --text-dim: #a1a1aa;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-gold: rgba(234, 179, 8, 0.38);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --bg-deep: #060814;
+      --bg-card: #10162b;
+      --bg-card-2: #161f3d;
+      --bg-chip: #1c274d;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --gold: #fbbf24;
+      --violet: #a855f7;
+      --pink: #ec4899;
+      --danger: #fb7185;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --glow-cyan: 0 10px 28px rgba(34, 211, 238, 0.25);
+      --glow-gold: 0 10px 28px rgba(251, 191, 36, 0.26);
+      --r-xl: 22px;
+      --r-lg: 16px;
+      --r-md: 12px;
+      --r-sm: 9px;
     }
 
     * {
@@ -33,32 +35,122 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    @keyframes pulseRing {
-      0% { transform: scale(0.95); opacity: 0.9; }
-      70% { transform: scale(1.8); opacity: 0; }
-      100% { transform: scale(1.8); opacity: 0; }
+    @keyframes pulseDot {
+      0% { transform: scale(0.9); opacity: 0.95; }
+      70% { transform: scale(2.2); opacity: 0; }
+      100% { transform: scale(2.2); opacity: 0; }
     }
 
-    @keyframes tickerMove {
-      0% { opacity: 0; transform: translateY(-6px); }
-      100% { opacity: 1; transform: translateY(0); }
+    @keyframes scanMove {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(280%); }
+    }
+
+    @keyframes barShrink {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
     }
 
     body {
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(234, 179, 8, 0.14), transparent),
-        radial-gradient(ellipse 60% 40% at 90% 90%, rgba(16, 185, 129, 0.08), transparent);
-      color: var(--text-main);
       min-height: 100vh;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 5%, rgba(168, 85, 247, 0.24), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.22), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.18), transparent 50%);
+      color: var(--text);
       display: flex;
       justify-content: center;
-      padding: 14px 14px 96px;
+      padding: 14px 14px 98px;
+    }
+
+    .jp-toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translate(-50%, -24px) scale(0.96);
+      width: calc(100% - 28px);
+      max-width: 416px;
+      background: linear-gradient(125deg, rgba(30, 22, 59, 0.96), rgba(16, 36, 56, 0.96) 55%, rgba(18, 44, 36, 0.96));
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--gold);
+      border-radius: 15px;
+      padding: 9px 12px 12px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.82), 0 0 22px rgba(251, 191, 36, 0.3);
+      z-index: 140;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      overflow: hidden;
+    }
+
+    .jp-toast.show {
+      transform: translate(-50%, 0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .jp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .jp-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .jp-badge {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #090d16;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: 0.4px;
+    }
+
+    .jp-game { font-size: 10px; font-weight: 800; color: var(--cyan); }
+    .jp-who { font-size: 11px; font-weight: 800; color: var(--text); }
+
+    .jp-prize {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(16, 185, 129, 0.22));
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      color: #fde047;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
+    .jp-timer-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .jp-timer-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left;
+      background: linear-gradient(90deg, var(--pink), var(--gold), var(--emerald));
+    }
+
+    .jp-toast.show .jp-timer-fill {
+      animation: barShrink var(--jp-ms, 4500ms) linear forwards;
     }
 
     .shell {
@@ -66,60 +158,111 @@
       max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .header {
+    .top-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      background: linear-gradient(135deg, rgba(22, 31, 61, 0.96), rgba(16, 22, 43, 0.98));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      border-radius: var(--r-xl);
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(22, 22, 29, 0.85);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+      gap: 8px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
     }
 
-    .brand-group { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold-primary), #b45309);
-      color: #09090b;
+    .logo-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet), var(--gold));
+      color: #070913;
       font-weight: 900;
       font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 14px rgba(234, 179, 8, 0.35);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
     }
 
-    .brand-name { font-size: 14px; font-weight: 800; letter-spacing: 0.6px; }
-    .brand-sub { font-size: 11px; color: var(--gold-primary); font-weight: 600; }
+    .brand-name { font-size: 14px; font-weight: 900; letter-spacing: 0.5px; }
+    .brand-geo { font-size: 11px; font-weight: 800; color: var(--emerald); }
 
-    .status-pill {
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+
+    .btn-sound {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(34, 211, 238, 0.2));
+      border: 1px solid rgba(168, 85, 247, 0.55);
+      color: #f3e8ff;
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sound.muted {
+      background: var(--bg-chip);
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .clock-box {
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 11px;
-      border-radius: 999px;
+      gap: 7px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: var(--emerald);
+      padding: 7px 11px;
+      border-radius: 10px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 900;
       font-variant-numeric: tabular-nums;
     }
 
-    .dot-wrap { position: relative; width: 8px; height: 8px; }
-    .dot-core { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); display: block; }
-    .dot-ring {
+    .pulse-wrap { position: relative; width: 8px; height: 8px; }
+    .pulse-core { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
+    .pulse-ring {
       position: absolute;
       inset: 0;
       border-radius: 50%;
       background: var(--emerald);
-      animation: pulseRing 1.8s infinite;
+      animation: pulseDot 1.6s infinite;
+    }
+
+    .jackpot-banner {
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.18), rgba(168, 85, 247, 0.18), rgba(34, 211, 238, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: var(--r-md);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .jp-live-txt strong { color: #fde047; font-weight: 900; }
+
+    .btn-mini-jp {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #090d16;
+      border: none;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .deep-banner {
@@ -127,695 +270,790 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 14px;
-      background: linear-gradient(90deg, rgba(234, 179, 8, 0.14), rgba(22, 22, 29, 0.9));
-      border: 1px solid var(--border-gold);
-      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.18), rgba(168, 85, 247, 0.16));
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      border-radius: var(--r-md);
       font-size: 12px;
-      font-weight: 700;
-    }
-
-    .deep-banner.show { display: flex; }
-    .deep-tag {
-      background: var(--gold-primary);
-      color: #09090b;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 11px;
       font-weight: 800;
     }
 
-    .view { display: none; flex-direction: column; gap: 14px; }
-    .view.active {
-      display: flex;
-      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    .deep-banner.show { display: flex; }
+
+    .deep-chip {
+      background: var(--cyan);
+      color: #060814;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 900;
     }
 
-    .ticker-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 11px 14px;
+    .view { display: none; flex-direction: column; gap: 12px; }
+    .view.active {
+      display: flex;
+      animation: popIn 0.28s ease-out both;
+    }
+
+    .feed-card {
+      background: linear-gradient(120deg, var(--bg-card), var(--bg-card-2));
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--emerald);
+      border-radius: var(--r-md);
+      padding: 11px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .ticker-info { display: flex; flex-direction: column; gap: 2px; animation: tickerMove 0.3s ease; }
-    .ticker-user { font-size: 12px; font-weight: 700; color: var(--text-main); }
-    .ticker-meta { font-size: 11px; color: var(--text-dim); }
-    .ticker-amount {
-      font-size: 13px;
-      font-weight: 800;
+    .feed-who { font-size: 12px; font-weight: 800; }
+    .feed-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .feed-gain {
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
       color: var(--emerald);
-      background: var(--emerald-glow);
       padding: 5px 10px;
-      border-radius: 8px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 900;
       white-space: nowrap;
     }
 
-    .segment-control {
+    .stage-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       padding: 5px;
-      border-radius: var(--radius-md);
+      border-radius: var(--r-md);
       gap: 6px;
     }
 
-    .segment-control.hidden { display: none; }
+    .stage-switch.hidden { display: none; }
 
-    .seg-btn {
+    .stage-btn {
       border: none;
       background: transparent;
-      color: var(--text-dim);
+      color: var(--muted);
       padding: 11px 8px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 700;
+      border-radius: var(--r-sm);
+      font-size: 12px;
+      font-weight: 800;
       cursor: pointer;
-      transition: all 0.25s ease;
     }
 
-    .seg-btn.active {
-      background: linear-gradient(135deg, var(--gold-primary), #d97706);
-      color: #09090b;
-      box-shadow: 0 4px 16px rgba(234, 179, 8, 0.28);
+    .stage-btn.active {
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      color: #060814;
+      box-shadow: var(--glow-cyan);
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(22, 31, 61, 0.92), rgba(16, 22, 43, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
     }
 
-    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .card-title { font-size: 16px; font-weight: 800; color: var(--text-main); margin-bottom: 3px; }
-    .card-subtitle { font-size: 12px; color: var(--text-dim); line-height: 1.4; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-h1 { font-size: 16px; font-weight: 900; }
+    .card-p { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
 
-    .slot-badge {
-      background: var(--gold-glow);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
-      font-size: 11px;
-      font-weight: 700;
+    .pill-gold {
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde047;
       padding: 4px 9px;
       border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
       white-space: nowrap;
     }
 
-    .games-matrix { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .games-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .game-tile {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
       padding: 12px;
       text-align: left;
-      color: var(--text-main);
+      color: var(--text);
       cursor: pointer;
-      transition: all 0.2s ease;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
+      transition: all 0.16s ease;
     }
 
-    .game-tile:hover { border-color: rgba(255, 255, 255, 0.22); }
     .game-tile.active {
-      border-color: var(--gold-primary);
-      background: linear-gradient(160deg, rgba(234, 179, 8, 0.14), var(--bg-elevated));
-      box-shadow: 0 8px 22px rgba(234, 179, 8, 0.12);
+      border-color: var(--cyan);
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.2), rgba(168, 85, 247, 0.14));
+      box-shadow: 0 0 0 1px var(--cyan), var(--glow-cyan);
     }
 
-    .tile-top { display: flex; justify-content: space-between; align-items: center; }
-    .tile-icon {
+    .g-top { display: flex; justify-content: space-between; align-items: center; }
+
+    .g-ico {
       width: 32px;
       height: 32px;
       border-radius: 9px;
-      background: var(--bg-subtle);
+      background: var(--bg-chip);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 16px;
     }
 
-    .tile-tag {
+    .g-tag {
       font-size: 10px;
-      font-weight: 700;
-      color: var(--text-dim);
-      background: var(--bg-subtle);
-      padding: 3px 6px;
-      border-radius: 5px;
+      font-weight: 800;
+      background: var(--bg-chip);
+      color: var(--muted);
+      padding: 3px 7px;
+      border-radius: 6px;
     }
 
-    .game-tile.active .tile-tag { background: var(--gold-primary); color: #09090b; }
-    .tile-name { font-size: 14px; font-weight: 800; }
-    .tile-desc { font-size: 11px; color: var(--text-dim); }
+    .game-tile.active .g-tag {
+      background: linear-gradient(135deg, var(--gold), var(--pink));
+      color: #070913;
+    }
 
-    .deposit-section {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
+    .g-name { font-size: 14px; font-weight: 900; }
+    .g-sub { font-size: 11px; color: var(--muted); }
+    .g-find {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      border-radius: 6px;
+      padding: 4px 6px;
+      margin-top: 2px;
+    }
+
+    .budget-box {
+      background: rgba(6, 8, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .dep-row { display: flex; justify-content: space-between; align-items: center; }
-    .dep-label { font-size: 12px; color: var(--text-dim); font-weight: 600; }
-    .dep-value { font-size: 18px; font-weight: 900; color: var(--gold-light); }
+    .b-top { display: flex; justify-content: space-between; align-items: center; }
+    .b-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .b-val { font-size: 19px; font-weight: 900; color: #fde047; }
 
-    .dep-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .amt-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
 
-    .dep-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
+    .amt-btn {
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      color: var(--text);
       padding: 9px 4px;
-      border-radius: 9px;
+      border-radius: var(--r-sm);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
-    .dep-btn.active {
-      border-color: var(--gold-primary);
-      background: var(--gold-glow);
-      color: var(--gold-light);
+    .amt-btn.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(236, 72, 153, 0.18));
+      color: #fde047;
+      box-shadow: var(--glow-gold);
     }
 
-    .plan-summary {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .stats-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
       padding-top: 8px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 11px;
+      border-top: 1px solid var(--border);
     }
 
-    .plan-name { color: var(--emerald); font-weight: 700; }
-    .plan-math { color: var(--text-dim); font-weight: 600; }
+    .st-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 8px;
+    }
 
-    .rdp-gate {
-      background: linear-gradient(145deg, rgba(234, 179, 8, 0.12), var(--bg-card));
-      border: 1px solid var(--border-gold);
-      border-radius: var(--radius-lg);
+    .st-k { display: block; font-size: 10px; color: var(--muted); }
+    .st-v { display: block; font-size: 12px; font-weight: 900; color: var(--cyan); margin-top: 2px; }
+    .st-v.em { color: var(--emerald); }
+    .st-v.gd { color: #fde047; }
+
+    .lock-card {
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.16), rgba(168, 85, 247, 0.12));
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      border-radius: var(--r-xl);
       padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .gate-head { display: flex; align-items: center; gap: 10px; }
-    .gate-icon {
+    .lock-top { display: flex; align-items: center; gap: 11px; }
+    .lock-ico {
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      background: var(--gold-glow);
-      border: 1px solid var(--border-gold);
+      background: rgba(251, 191, 36, 0.2);
+      color: #fde047;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 18px;
     }
-
-    .gate-title { font-size: 15px; font-weight: 800; color: var(--gold-light); }
-    .gate-sub { font-size: 12px; color: var(--text-dim); line-height: 1.4; }
-
-    .gate-input-group { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-
-    .gate-input {
-      background: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
+    .lock-title { font-size: 15px; font-weight: 900; color: #fde047; }
+    .lock-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .lock-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .lock-input {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
       padding: 12px 14px;
-      color: var(--text-main);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: 2px;
+      color: var(--text);
       outline: none;
     }
-
-    .gate-input:focus { border-color: var(--gold-primary); }
-
-    .gate-btn {
-      background: linear-gradient(135deg, var(--gold-primary), #d97706);
-      color: #09090b;
+    .lock-input:focus { border-color: var(--cyan); }
+    .lock-btn {
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #070913;
       border: none;
-      border-radius: var(--radius-sm);
+      border-radius: var(--r-sm);
       padding: 0 18px;
-      font-weight: 800;
       font-size: 13px;
+      font-weight: 900;
       cursor: pointer;
     }
+    .lock-err { display: none; font-size: 12px; font-weight: 700; color: var(--danger); }
+    .lock-err.show { display: block; }
+    .lock-link { font-size: 12px; font-weight: 800; color: var(--cyan); text-decoration: none; }
 
-    .gate-err { display: none; color: var(--danger); font-size: 12px; font-weight: 700; }
-    .gate-err.show { display: block; }
-
-    .gate-tg-link {
-      font-size: 12px;
-      color: var(--gold-primary);
-      text-decoration: none;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .terminal-screen {
-      background: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .term-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: var(--text-dim);
-      font-weight: 700;
-    }
-
-    .term-canvas {
-      width: 100%;
-      height: 150px;
-      background: radial-gradient(circle at center, #14141c 0%, #09090d 100%);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-      overflow: hidden;
-    }
-
-    .term-readout { display: flex; flex-direction: column; gap: 4px; }
-    .term-signal-title { font-size: 16px; font-weight: 800; color: var(--gold-light); }
-    .term-signal-desc { font-size: 12px; color: var(--text-dim); line-height: 1.45; }
-
-    .rdp-meter {
+    .rdp-bar {
       display: none;
       flex-direction: column;
       gap: 6px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      padding: 12px;
-      border-radius: var(--radius-md);
+      background: rgba(6, 8, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 11px 13px;
     }
 
-    .rdp-meter.show { display: flex; }
-
-    .meter-labels { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; }
-    .meter-bar { height: 7px; background: var(--bg-base); border-radius: 999px; overflow: hidden; }
-    .meter-fill {
+    .rdp-bar.show { display: flex; }
+    .rdp-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; }
+    .rdp-track { height: 7px; background: var(--bg-deep); border-radius: 999px; overflow: hidden; }
+    .rdp-fill {
       height: 100%;
       width: 10%;
-      background: linear-gradient(90deg, var(--emerald), var(--gold-primary));
-      transition: width 0.35s ease;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--gold));
+      transition: width 0.3s ease;
     }
 
-    .alert-milestone {
+    .radar-box {
+      background: #060917;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      border-radius: var(--r-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scan-bar {
       display: none;
-      background: var(--emerald-glow);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: var(--radius-md);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--gold), transparent);
+      animation: scanMove 0.8s linear infinite;
+    }
+
+    .scan-bar.active { display: block; }
+    .sig-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--muted); }
+
+    .sig-canvas {
+      width: 100%;
+      height: 148px;
+      background: radial-gradient(circle at center, rgba(168, 85, 247, 0.16), rgba(6, 9, 23, 0.98));
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .sig-title { font-size: 16px; font-weight: 900; color: var(--emerald); }
+    .sig-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .sig-loc {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fde047;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 8px;
+      padding: 6px 9px;
+    }
+
+    .milestone {
+      display: none;
+      background: linear-gradient(120deg, rgba(16, 185, 129, 0.2), rgba(251, 191, 36, 0.14));
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      border-radius: var(--r-md);
       padding: 12px;
       font-size: 12px;
       line-height: 1.45;
     }
 
-    .alert-milestone.show { display: block; }
-    .alert-milestone strong { color: #6ee7b7; display: block; margin-bottom: 2px; }
+    .milestone.show { display: block; }
+    .milestone strong { display: block; color: #fde047; margin-bottom: 2px; }
 
-    .btn-gold {
+    .btn-vivid {
       width: 100%;
       border: none;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, var(--gold-primary), #d97706);
-      color: #09090b;
+      border-radius: var(--r-md);
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      color: #050814;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 900;
       padding: 15px;
       cursor: pointer;
       text-align: center;
       text-decoration: none;
       display: block;
-      box-shadow: 0 8px 24px rgba(234, 179, 8, 0.25);
-      transition: transform 0.15s ease, filter 0.2s ease;
+      box-shadow: var(--glow-cyan);
     }
 
-    .btn-gold:active { transform: scale(0.98); }
-
-    .btn-outline {
+    .btn-scan {
       width: 100%;
-      border: 1px solid var(--border-gold);
-      border-radius: var(--radius-md);
-      background: var(--gold-glow);
-      color: var(--gold-light);
+      border: 1px solid rgba(168, 85, 247, 0.55);
+      border-radius: var(--r-md);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(34, 211, 238, 0.18));
+      color: var(--text);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 13px;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
-    .btn-ghost {
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      background: var(--bg-elevated);
-      color: var(--text-dim);
+    .btn-scan:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-back {
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      background: var(--bg-card);
+      color: var(--muted);
       font-size: 13px;
       font-weight: 700;
-      padding: 13px 16px;
+      padding: 13px 15px;
       cursor: pointer;
     }
 
-    .nav-split { display: grid; grid-template-columns: auto 1fr; gap: 10px; }
-    .steps-list { display: flex; flex-direction: column; gap: 10px; }
+    .row-2 { display: grid; grid-template-columns: auto 1fr; gap: 9px; }
+    .steps { display: flex; flex-direction: column; gap: 9px; }
 
-    .step-row {
+    .step-item {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      padding: 12px;
-      border-radius: var(--radius-md);
+      background: rgba(6, 8, 20, 0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 11px 12px;
       font-size: 12px;
+      color: var(--muted);
       line-height: 1.45;
     }
 
     .step-num {
       width: 22px;
       height: 22px;
-      border-radius: 50%;
-      background: var(--gold-primary);
-      color: #09090b;
-      font-weight: 900;
+      border-radius: 7px;
+      background: linear-gradient(135deg, var(--gold), var(--pink));
+      color: #070913;
       font-size: 11px;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      margin-top: 1px;
     }
 
-    .support-widget {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
+    .support-card {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), var(--bg-card));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: var(--r-lg);
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .sup-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .sup-handle { font-size: 13px; font-weight: 800; color: var(--gold-primary); }
-    .sup-note { font-size: 11px; color: var(--text-dim); }
+    .sup-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .sup-title { font-size: 13px; font-weight: 900; color: #fde047; }
+    .sup-sub { font-size: 11px; color: var(--muted); }
 
-    .sup-direct {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
+    .sup-link {
       text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
+      background: rgba(251, 191, 36, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fde047;
       padding: 8px 12px;
-      border-radius: 9px;
+      border-radius: var(--r-sm);
+      font-size: 12px;
+      font-weight: 800;
       white-space: nowrap;
     }
 
-    .msg-snippet {
-      background: var(--bg-base);
-      border: 1px dashed var(--border-subtle);
-      border-radius: 10px;
+    .msg-box {
+      background: rgba(6, 8, 20, 0.72);
+      border: 1px dashed var(--border);
+      border-radius: var(--r-sm);
       padding: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       font-size: 11px;
-      color: var(--text-dim);
+      color: var(--muted);
       line-height: 1.35;
     }
 
-    .copy-pill {
-      background: var(--gold-primary);
-      color: #09090b;
+    .copy-btn {
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #070913;
       border: none;
       border-radius: 7px;
       padding: 7px 10px;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    .bottom-dock {
+    .sheet-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 8, 20, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 120;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .sheet-backdrop.show { display: flex; }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--cyan);
+      border-radius: var(--r-xl);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: popIn 0.22s ease-out;
+    }
+
+    .sheet-title { font-size: 15px; font-weight: 900; color: var(--cyan); }
+    .sheet-text { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .sheet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .dock {
       position: fixed;
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 28px);
       max-width: 440px;
-      background: rgba(16, 16, 20, 0.92);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--border-subtle);
+      background: rgba(16, 22, 43, 0.95);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(34, 211, 238, 0.35);
       border-radius: 18px;
       padding: 6px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
-      z-index: 50;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+      z-index: 80;
     }
 
-    .dock-item {
+    .dock-btn {
       border: none;
       background: transparent;
-      color: var(--text-dim);
-      padding: 9px 6px;
+      color: var(--muted);
+      padding: 8px 6px;
       border-radius: 12px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      transition: all 0.2s ease;
     }
 
-    .dock-item.active {
-      background: var(--bg-subtle);
-      color: var(--gold-light);
-      box-shadow: inset 0 0 0 1px var(--border-gold);
+    .dock-btn.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(168, 85, 247, 0.2));
+      color: #fde047;
+      box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.45);
     }
 
-    .dock-step { font-size: 10px; opacity: 0.75; }
+    .dock-sub { font-size: 10px; opacity: 0.8; }
 
-    .legal-foot {
+    .foot-note {
       text-align: center;
       font-size: 11px;
-      color: var(--text-dim);
+      color: var(--muted);
       padding: 0 8px;
       line-height: 1.4;
     }
   </style>
 </head>
 <body>
+  <div class="jp-toast" id="jp-toast" onclick="hideJackpot()">
+    <div class="jp-row">
+      <div>
+        <div class="jp-tags">
+          <span class="jp-badge" id="jp-badge">JACKPOT</span>
+          <span class="jp-game" id="jp-game">Aviator • RDP</span>
+        </div>
+        <div class="jp-who" id="jp-who">Kerem Y. • İstanbul</div>
+      </div>
+      <div class="jp-prize" id="jp-prize">+18.400 ₺</div>
+    </div>
+    <div class="jp-timer-track">
+      <div class="jp-timer-fill" id="jp-timer-fill"></div>
+    </div>
+  </div>
+
   <div class="shell">
-    <header class="header">
-      <div class="brand-group">
-        <div class="brand-logo">M</div>
+    <header class="top-bar">
+      <div class="brand">
+        <div class="logo-box">M</div>
         <div>
           <div class="brand-name">MEHMET • TÜRKİYE</div>
-          <div class="brand-sub" id="header-stage-sub">VIP Analiz & Erişim</div>
+          <div class="brand-geo" id="header-geo">TR • TRY (₺) • AKTİF</div>
         </div>
       </div>
-      <div class="status-pill">
-        <span class="dot-wrap"><span class="dot-ring"></span><span class="dot-core"></span></span>
-        <span id="live-clock">04:59</span>
+      <div class="top-actions">
+        <button class="btn-sound" id="btn-sound" onclick="toggleSound()">🔊 Ses</button>
+        <div class="clock-box">
+          <span class="pulse-wrap"><span class="pulse-ring"></span><span class="pulse-core"></span></span>
+          <span id="live-clock">04:59</span>
+        </div>
       </div>
     </header>
 
-    <div class="deep-banner" id="deep-banner">
-      <span id="deep-banner-text"></span>
-      <span class="deep-tag" id="deep-banner-tag"></span>
+    <div class="jackpot-banner">
+      <div class="jp-live-txt" id="jp-live-txt">Son Jackpot: <strong>+24.900 ₺</strong> • Selin K.</div>
+      <button class="btn-mini-jp" onclick="triggerJackpot(null, true)">Jackpot Gör</button>
     </div>
 
-    <!-- ЭКРАН 1 -->
+    <div class="deep-banner" id="deep-banner">
+      <span id="deep-banner-text"></span>
+      <span class="deep-chip" id="deep-banner-chip"></span>
+    </div>
+
     <main class="view active" id="view-1">
-      <div class="ticker-card" id="ticker-card">
-        <div class="ticker-info" id="ticker-info"></div>
-        <div class="ticker-amount" id="ticker-amount"></div>
+      <div class="feed-card">
+        <div>
+          <div class="feed-who" id="feed-who"></div>
+          <div class="feed-sub" id="feed-sub"></div>
+        </div>
+        <div class="feed-gain" id="feed-gain"></div>
       </div>
 
-      <div class="segment-control" id="segment-control">
-        <button class="seg-btn active" id="seg-ftd" onclick="switchStage('ftd')">İlk Adım (FTD)</button>
-        <button class="seg-btn" id="seg-rdp" onclick="switchStage('rdp')">Devam Serisi (RDP 🔒)</button>
+      <div class="stage-switch" id="stage-tabs">
+        <button class="stage-btn active" id="tab-ftd" onclick="dispatch({ type: 'SET_STAGE', stage: 'ftd' })">İlk Adım (FTD)</button>
+        <button class="stage-btn" id="tab-rdp" onclick="dispatch({ type: 'SET_STAGE', stage: 'rdp' })">Devam Serisi (RDP 🔒)</button>
       </div>
 
-      <!-- Замок одноразового кода для обработчиков -->
-      <div class="rdp-gate" id="rdp-gate" style="display:none;">
-        <div class="gate-head">
-          <div class="gate-icon">🔒</div>
+      <div class="lock-card" id="lock-card" style="display:none;">
+        <div class="lock-top">
+          <div class="lock-ico">🔒</div>
           <div>
-            <div class="gate-title">Tek Kullanımlık RDP Şifresi</div>
-            <div class="gate-sub">Her şifre tek bir 10 sinyallik RDP serisi içindir. Şifreyi <strong>@mehmet_para</strong> üzerinden alın.</div>
+            <div class="lock-title">Tek Kullanımlık RDP Şifresi</div>
+            <div class="lock-sub">Her şifre tek bir 10 sinyallik RDP serisi içindir. Şifreyi <strong>@mehmet_para</strong> üzerinden alın.</div>
           </div>
         </div>
-        <div class="gate-input-group">
-          <input type="text" class="gate-input" id="gate-input" placeholder="Şifreyi girin..." onkeydown="if(event.key==='Enter') verifyRdpPass()" />
-          <button class="gate-btn" onclick="verifyRdpPass()">Giriş Yap</button>
+        <div class="lock-form">
+          <input type="text" class="lock-input" id="lock-input" placeholder="Şifreyi girin..." onkeydown="if(event.key==='Enter') submitCode()" />
+          <button class="lock-btn" onclick="submitCode()">Aç</button>
         </div>
-        <div class="gate-err" id="gate-err"></div>
-        <a class="gate-tg-link" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="logEvent('click_support_lock')">Yeni şifre iste (@mehmet_para) →</a>
+        <div class="lock-err" id="lock-err"></div>
+        <a class="lock-link" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="emitTelemetry('click_support_lock')">Yeni şifre iste (@mehmet_para) →</a>
       </div>
 
       <section class="card" id="config-card">
-        <div class="card-header">
+        <div class="card-top">
           <div>
-            <div class="card-title" id="config-title">Oyun ve Bütçe Seçimi</div>
-            <div class="card-subtitle" id="config-subtitle"></div>
+            <div class="card-h1">Oyun ve Bütçe Planı</div>
+            <div class="card-p" id="config-sub"></div>
           </div>
-          <span class="slot-badge" id="slot-badge"></span>
+          <span class="pill-gold" id="slot-pill"></span>
         </div>
 
-        <div class="games-matrix" id="games-matrix"></div>
+        <div class="games-grid" id="games-grid"></div>
 
-        <div class="deposit-section">
-          <div class="dep-row">
-            <span class="dep-label" id="dep-label">Yatırım tutarı (Min. 500 ₺)</span>
-            <span class="dep-value" id="dep-value">500 ₺</span>
+        <div class="budget-box">
+          <div class="b-top">
+            <span class="b-lbl">Yatırım tutarı (Min. 500 ₺)</span>
+            <span class="b-val" id="budget-amount">500 ₺</span>
           </div>
-          <div class="dep-pills" id="dep-pills"></div>
-          <div class="plan-summary">
-            <span class="plan-name" id="plan-name"></span>
-            <span class="plan-math" id="plan-math"></span>
+          <div class="amt-row" id="amount-row"></div>
+          <div class="stats-3">
+            <div class="st-box">
+              <span class="st-k">Baz Adım</span>
+              <span class="st-v em" id="m-step">94 ₺</span>
+            </div>
+            <div class="st-box">
+              <span class="st-k">Yedek / Kasa</span>
+              <span class="st-v gd" id="m-reserve">124 ₺</span>
+            </div>
+            <div class="st-box">
+              <span class="st-k">Hedef Aralık</span>
+              <span class="st-v" id="m-target">1.6x–2.4x</span>
+            </div>
           </div>
         </div>
 
-        <button class="btn-gold" onclick="navigateView(2)">Sinyal Terminaline Geç →</button>
+        <button class="btn-vivid" onclick="dispatch({ type: 'NAVIGATE', view: 2 })">Sinyal Radarına Geç →</button>
       </section>
     </main>
 
-    <!-- ЭКРАН 2 -->
     <main class="view" id="view-2">
       <section class="card">
-        <div class="card-header">
+        <div class="card-top">
           <div>
-            <div class="card-title" id="term-header-title">Canlı Sinyal Şeması</div>
-            <div class="card-subtitle" id="term-header-sub"></div>
+            <div class="card-h1">Sinyal Radar Terminali</div>
+            <div class="card-p" id="sig-header-sub"></div>
           </div>
-          <span class="slot-badge" id="term-counter-badge"></span>
+          <span class="pill-gold" id="sig-counter-pill"></span>
         </div>
 
-        <div class="rdp-meter" id="rdp-meter">
-          <div class="meter-labels">
-            <span style="color: var(--emerald);" id="meter-phase">Aşama 1 / 3</span>
-            <span style="color: var(--gold-light);" id="meter-step">Sinyal 1 / 10</span>
+        <div class="rdp-bar" id="rdp-bar">
+          <div class="rdp-top">
+            <span style="color: var(--cyan);" id="rdp-phase-txt">Aşama 1 / 3</span>
+            <span style="color: #fde047;" id="rdp-count-txt">Sinyal 1 / 10</span>
           </div>
-          <div class="meter-bar">
-            <div class="meter-fill" id="meter-fill"></div>
-          </div>
-        </div>
-
-        <div class="terminal-screen">
-          <div class="term-meta">
-            <span id="term-game-info"></span>
-            <span style="color: var(--emerald);">● TR HATTI AKTİF</span>
-          </div>
-          <div class="term-canvas" id="term-canvas"></div>
-          <div class="term-readout">
-            <div class="term-signal-title" id="term-signal-title"></div>
-            <div class="term-signal-desc" id="term-signal-desc"></div>
+          <div class="rdp-track">
+            <div class="rdp-fill" id="rdp-fill"></div>
           </div>
         </div>
 
-        <div class="alert-milestone" id="alert-milestone">
-          <strong id="milestone-head"></strong>
-          <span id="milestone-body"></span>
+        <div class="radar-box">
+          <div class="scan-bar" id="scan-bar"></div>
+          <div class="sig-meta">
+            <span id="sig-game-meta"></span>
+            <span id="sig-status-meta" style="color: var(--emerald);">● RADAR HAZIR</span>
+          </div>
+          <div class="sig-canvas" id="sig-stage"></div>
+          <div>
+            <div class="sig-title" id="sig-title"></div>
+            <div class="sig-desc" id="sig-desc"></div>
+          </div>
+          <div class="sig-loc" id="sig-loc"></div>
         </div>
 
-        <button class="btn-outline" id="next-signal-btn" onclick="advanceSignal()"></button>
+        <div class="milestone" id="milestone-card">
+          <strong id="milestone-title"></strong>
+          <span id="milestone-desc"></span>
+        </div>
 
-        <div class="nav-split">
-          <button class="btn-ghost" onclick="navigateView(1)">← Geri</button>
-          <button class="btn-gold" onclick="navigateView(3)">Erişim Adımına Geç →</button>
+        <button class="btn-scan" id="sig-action-btn" onclick="runRoundSimulation()"></button>
+
+        <div class="row-2">
+          <button class="btn-back" onclick="dispatch({ type: 'NAVIGATE', view: 1 })">← Geri</button>
+          <button class="btn-vivid" onclick="dispatch({ type: 'NAVIGATE', view: 3 })">Erişim Adımına Geç →</button>
         </div>
       </section>
     </main>
 
-    <!-- ЭКРАН 3 -->
     <main class="view" id="view-3">
       <section class="card">
-        <div class="card-header">
+        <div class="card-top">
           <div>
-            <div class="card-title" id="cta-head"></div>
-            <div class="card-subtitle" id="cta-desc"></div>
+            <div class="card-h1" id="cta-title"></div>
+            <div class="card-p" id="cta-sub"></div>
           </div>
-          <span class="slot-badge" id="cta-amount-badge"></span>
+          <span class="pill-gold" id="cta-pill"></span>
         </div>
 
-        <div class="steps-list" id="steps-list"></div>
+        <div class="steps" id="checklist"></div>
 
-        <a class="btn-gold" id="final-ref-link" href="#" target="_blank" rel="noopener noreferrer" onclick="handleRefClick(event)"></a>
+        <a class="btn-vivid" id="ref-cta-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="onRefClick()"></a>
 
-        <div class="nav-split">
-          <button class="btn-ghost" onclick="navigateView(2)">← Sinyaller</button>
-          <button class="btn-ghost" onclick="navigateView(1)">Başa Dön</button>
+        <div class="row-2">
+          <button class="btn-back" onclick="dispatch({ type: 'NAVIGATE', view: 2 })">← Sinyaller</button>
+          <button class="btn-back" onclick="dispatch({ type: 'NAVIGATE', view: 1 })">Başa Dön</button>
         </div>
       </section>
 
-      <div class="support-widget">
-        <div class="sup-header">
+      <div class="support-card">
+        <div class="sup-top">
           <div>
-            <div class="sup-handle">Destek Hattı • @mehmet_para</div>
-            <div class="sup-note">Yatırım onayı, tek kullanımlık RDP şifresi ve aktivasyon</div>
+            <div class="sup-title">Destek Hattı • @mehmet_para</div>
+            <div class="sup-sub">Yatırım onayı ve tek kullanımlık RDP şifresi</div>
           </div>
-          <a class="sup-direct" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="logEvent('click_support_direct')">Sohbete Git</a>
+          <a class="sup-link" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="emitTelemetry('click_support_direct')">@mehmet_para</a>
         </div>
-        <div class="msg-snippet">
+        <div class="msg-box">
           <span id="msg-preview"></span>
-          <button class="copy-pill" id="copy-pill" onclick="copySupportText()">Kopyala & Yaz</button>
+          <button class="copy-btn" id="copy-btn" onclick="copyAndGoSupport()">Kopyala & Yaz</button>
         </div>
       </div>
     </main>
 
-    <p class="legal-foot">18+ • Sorumlu kullanım. Sinyaller en az 500 ₺ yatırım adımı sonrasında sağlanır.</p>
+    <p class="foot-note">18+ • Sorumlu kullanım. Sinyaller en az 500 ₺ yatırım adımı sonrasında sağlanır.</p>
   </div>
 
-  <nav class="bottom-dock">
-    <button class="dock-item active" id="dock-1" onclick="navigateView(1)">
-      <span class="dock-step">ADIM 1</span>
+  <div class="sheet-backdrop" id="sheet-backdrop" onclick="if(event.target===this) closeSheet()">
+    <div class="sheet-panel">
+      <div class="sheet-title">Slotunuz Hazır • <span id="sheet-badge">500 ₺</span></div>
+      <div class="sheet-text">Seçtiğiniz tutar ve oyun için yatırım bağlantısına geçebilir veya tek kullanımlık RDP şifresi için @mehmet_para ile yazışabilirsiniz.</div>
+      <div class="sheet-grid">
+        <a class="btn-vivid" id="sheet-ref-link" href="#" target="_blank" rel="noopener noreferrer" onclick="onRefClick(); closeSheet();">Bağlantıya Git</a>
+        <a class="btn-scan" style="text-align:center; text-decoration:none; display:flex; align-items:center; justify-content:center;" href="https://t.me/mehmet_para" target="_blank" rel="noopener noreferrer" onclick="emitTelemetry('sheet_support_click'); closeSheet();">@mehmet_para</a>
+      </div>
+      <button class="btn-back" onclick="closeSheet()">Sayfada Kal</button>
+    </div>
+  </div>
+
+  <nav class="dock">
+    <button class="dock-btn active" id="dock-1" onclick="dispatch({ type: 'NAVIGATE', view: 1 })">
+      <span class="dock-sub">ADIM 1</span>
       <span>Seçim</span>
     </button>
-    <button class="dock-item" id="dock-2" onclick="navigateView(2)">
-      <span class="dock-step">ADIM 2</span>
+    <button class="dock-btn" id="dock-2" onclick="dispatch({ type: 'NAVIGATE', view: 2 })">
+      <span class="dock-sub">ADIM 2</span>
       <span>Sinyaller</span>
     </button>
-    <button class="dock-item" id="dock-3" onclick="navigateView(3)">
-      <span class="dock-step">ADIM 3</span>
+    <button class="dock-btn" id="dock-3" onclick="dispatch({ type: 'NAVIGATE', view: 3 })">
+      <span class="dock-sub">ADIM 3</span>
       <span>Erişim</span>
     </button>
   </nav>
 
   <script>
-    // СПИСОК КОДОВ ДЛЯ ОБРАБОТЧИКОВ (каждый код работает 1 раз и сгорает)
     const HANDLER_CODES = [
       "2121",
       "3030",
@@ -827,19 +1065,34 @@
       "9090"
     ];
 
+    const JACKPOT_SHOW_MS = 4500;
+    const JACKPOT_EVERY_MS = 6000;
+
+    const JACKPOTS = [
+      { badge: "JACKPOT", game: "Aviator • RDP", who: "Kerem Y. • İstanbul", prize: "+18.400 ₺" },
+      { badge: "MEGA KAZANÇ", game: "Mines 5x5 • RDP", who: "Selin K. • Ankara", prize: "+24.900 ₺" },
+      { badge: "JACKPOT", game: "Penalty • RDP", who: "Hakan M. • İzmir", prize: "+31.250 ₺" },
+      { badge: "BÜYÜK SERİ", game: "Apple Fortune • RDP", who: "Derya A. • Bursa", prize: "+15.600 ₺" },
+      { badge: "JACKPOT", game: "Aviator • FTD", who: "Oğuzhan T. • Antalya", prize: "+12.850 ₺" },
+      { badge: "MEGA KAZANÇ", game: "Mines 5x5 • RDP", who: "İrem B. • Kocaeli", prize: "+27.300 ₺" }
+    ];
+
+    const TELEMETRY_WEBHOOK_URL = "";
     const REF_URL = "https://lgmxcxvkw.com/KGQVJ";
     const SUPPORT_URL = "https://t.me/mehmet_para";
-    const STATE_KEY = "mehmet_terminal_state_v4";
+    const STORE_KEY = "mehmet_vivid_store_v2";
+    const SOUND_KEY = "mehmet_vivid_sound_v1";
     const USED_CODES_KEY = "mehmet_used_handler_codes_v1";
     const SESSION_UNLOCK_KEY = "mehmet_rdp_session_unlocked_v1";
+    const SESSION_ID = "sess_" + Math.random().toString(36).slice(2, 10);
 
-    const WINNERS_FEED = [
-      { user: "Emre K. • İstanbul", meta: "Aviator • FTD • 1 dk önce", win: "+1.450 ₺" },
-      { user: "Zeynep A. • Ankara", meta: "Mines 5x5 • RDP • 2 dk önce", win: "+2.800 ₺" },
-      { user: "Burak Y. • İzmir", meta: "Apple Fortune • FTD • 3 dk önce", win: "+920 ₺" },
-      { user: "Merve T. • Bursa", meta: "Penalty • RDP • 4 dk önce", win: "+4.150 ₺" },
-      { user: "Caner D. • Antalya", meta: "Aviator • FTD • 5 dk önce", win: "+670 ₺" },
-      { user: "Elif S. • Adana", meta: "Mines 5x5 • RDP • 6 dk önce", win: "+3.300 ₺" }
+    const FEED_ITEMS = [
+      { who: "Emre K. • İstanbul", sub: "Aviator • FTD • 1 dk önce", gain: "+1.450 ₺" },
+      { who: "Zeynep A. • Ankara", sub: "Mines 5x5 • RDP • 2 dk önce", gain: "+2.800 ₺" },
+      { who: "Burak Y. • İzmir", sub: "Apple Fortune • FTD • 3 dk önce", gain: "+920 ₺" },
+      { who: "Merve T. • Bursa", sub: "Penalty • RDP • 4 dk önce", gain: "+4.150 ₺" },
+      { who: "Caner D. • Antalya", sub: "Aviator • FTD • 5 dk önce", gain: "+670 ₺" },
+      { who: "Elif S. • Adana", sub: "Mines 5x5 • RDP • 6 dk önce", gain: "+3.300 ₺" }
     ];
 
     const GAMES = [
@@ -848,7 +1101,9 @@
         name: "Aviator",
         icon: "✈️",
         tag: "Çarpan",
-        desc: "Kademeli çıkış hedefi",
+        sub: "Kademeli çıkış hedefi",
+        findHint: "Sitede: Oyunlar / Ara → Aviator",
+        target: "1.6x–2.4x",
         ftd: [
           { mult: "1.65x", title: "Ön İzleme Çıkış: 1.65x", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile tam erişim ve tek kullanımlık RDP şifresi açılır." },
           { mult: "1.82x", title: "Ön İzleme Çıkış: 1.82x", desc: "FTD tamamlandığında 10 sinyallik özel RDP serisine geçiş hakkı verilir." }
@@ -871,7 +1126,9 @@
         name: "Mines 5x5",
         icon: "💎",
         tag: "5x5 Grid",
-        desc: "Güvenli kare haritası",
+        sub: "Güvenli kare haritası",
+        findHint: "Sitede: Oyunlar / Ara → Mines",
+        target: "3–4 Kare",
         ftd: [
           { cells: [0, 1, 5], title: "Ön İzleme: 3 Güvenli Kare", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile 10 ayrı 5x5 haritası açılır." },
           { cells: [2, 7, 12], title: "Ön İzleme: Merkez Hattı", desc: "FTD sonrası devam serisinde 10 sinyallik RDP erişimi aktifleşir." }
@@ -894,7 +1151,9 @@
         name: "Apple Fortune",
         icon: "🍎",
         tag: "Sıra Planı",
-        desc: "Adım adım rota",
+        sub: "Adım adım rota",
+        findHint: "Sitede: Oyunlar / Ara → Apple",
+        target: "2–4 Kademe",
         ftd: [
           { row: 1, col: "SOL", title: "Ön İzleme: 1. Sıra Sol", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile 10 sinyallik rota planı açılır." },
           { row: 2, col: "SAĞ", title: "Ön İzleme: 2. Sıra Sağ", desc: "FTD tamamlandığında 10 sinyallik RDP serisi aktifleşir." }
@@ -917,7 +1176,9 @@
         name: "Penalty",
         icon: "⚽",
         tag: "Köşe Atışı",
-        desc: "Hedef bölge seçimi",
+        sub: "Hedef bölge seçimi",
+        findHint: "Sitede: Oyunlar / Ara → Penalty",
+        target: "Köşe Hedef",
         ftd: [
           { spot: "SOL ÜST", cx: 28, cy: 26, title: "Ön İzleme: Sol Üst Köşe", desc: "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile 10 vuruşluk RDP serisi açılır." },
           { spot: "SAĞ ÜST", cx: 92, cy: 26, title: "Ön İzleme: Sağ Üst Köşe", desc: "FTD sonrası devam serisinde 10 sinyal şeması aktifleşir." }
@@ -938,22 +1199,134 @@
     ];
 
     const AMOUNTS = [500, 1000, 2000, 5000];
+    const TRACK_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "sub1", "sub2", "sub3", "sub4", "sub5"];
+
     const urlParams = new URLSearchParams(window.location.search);
     const lockedStage = (urlParams.get("stage") || urlParams.get("mode") || "").toLowerCase();
     const isLockedByUrl = lockedStage === "ftd" || lockedStage === "rdp";
 
-    let state = {
+    const store = {
       stage: "ftd",
       gameId: "aviator",
       amount: 500,
       view: 1,
       ftdIdx: 0,
       rdpIdx: 0,
-      unlocked: false
+      unlocked: false,
+      simulating: false,
+      sheetShown: false,
+      soundEnabled: true,
+      tracking: {}
     };
 
-    let feedIndex = 0;
+    let audioCtx = null;
+    let feedIdx = 0;
+    let jpIdx = 0;
+    let jpTimer = null;
     let clockSec = 299;
+
+    function ensureAudio() {
+      if (!store.soundEnabled) return null;
+      const AudioClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioClass) return null;
+      if (!audioCtx) audioCtx = new AudioClass();
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function beep(freq = 740, dur = 0.12, type = "triangle", delay = 0, vol = 0.18) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const t0 = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0.001, t0);
+      gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    }
+
+    function playClickSound() {
+      beep(680, 0.08, "triangle", 0, 0.16);
+    }
+
+    function playScanSound() {
+      beep(520, 0.1, "square", 0, 0.1);
+      beep(880, 0.12, "triangle", 0.09, 0.16);
+    }
+
+    function playReadySound() {
+      beep(987.77, 0.1, "triangle", 0, 0.18);
+      beep(1318.5, 0.18, "sine", 0.09, 0.2);
+    }
+
+    function playJackpotFanfare() {
+      beep(587.33, 0.13, "triangle", 0, 0.2);
+      beep(783.99, 0.13, "triangle", 0.11, 0.2);
+      beep(987.77, 0.15, "triangle", 0.22, 0.22);
+      beep(1174.66, 0.28, "sine", 0.34, 0.24);
+    }
+
+    function toggleSound() {
+      store.soundEnabled = !store.soundEnabled;
+      try { sessionStorage.setItem(SOUND_KEY, store.soundEnabled ? "1" : "0"); } catch (_) {}
+      const btn = document.getElementById("btn-sound");
+      btn.textContent = store.soundEnabled ? "🔊 Ses" : "🔇 Kapalı";
+      btn.classList.toggle("muted", !store.soundEnabled);
+      if (store.soundEnabled) {
+        playReadySound();
+      }
+    }
+
+    function triggerJackpot(customItem = null, playSoundNow = true) {
+      const item = customItem || JACKPOTS[jpIdx % JACKPOTS.length];
+      if (!customItem) jpIdx += 1;
+
+      document.getElementById("jp-live-txt").innerHTML = `Son Jackpot: <strong>${item.prize}</strong> • ${item.who}`;
+
+      const toast = document.getElementById("jp-toast");
+      const bar = document.getElementById("jp-timer-fill");
+
+      document.getElementById("jp-badge").textContent = item.badge;
+      document.getElementById("jp-game").textContent = item.game;
+      document.getElementById("jp-who").textContent = item.who;
+      document.getElementById("jp-prize").textContent = item.prize;
+      toast.style.setProperty("--jp-ms", `${JACKPOT_SHOW_MS}ms`);
+
+      toast.classList.remove("show");
+      bar.style.animation = "none";
+      void toast.offsetWidth;
+      bar.style.animation = "";
+      toast.classList.add("show");
+
+      if (playSoundNow) playJackpotFanfare();
+
+      if (jpTimer) clearTimeout(jpTimer);
+      jpTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, JACKPOT_SHOW_MS);
+    }
+
+    function hideJackpot() {
+      if (jpTimer) clearTimeout(jpTimer);
+      document.getElementById("jp-toast").classList.remove("show");
+    }
+
+    function extractTracking() {
+      const out = {};
+      TRACK_KEYS.forEach(k => {
+        const v = urlParams.get(k);
+        if (v) out[k] = v;
+      });
+      return out;
+    }
 
     function getUsedCodes() {
       try {
@@ -966,19 +1339,17 @@
     }
 
     function markCodeUsed(code) {
-      const normalized = code.toUpperCase();
+      const norm = code.toUpperCase();
       const used = getUsedCodes();
-      if (!used.includes(normalized)) {
-        used.push(normalized);
+      if (!used.includes(norm)) {
+        used.push(norm);
         try { localStorage.setItem(USED_CODES_KEY, JSON.stringify(used)); } catch (_) {}
       }
     }
 
     function consumeCodeIfValid(rawCode) {
       const code = (rawCode || "").trim().toUpperCase();
-      if (!code) {
-        return { ok: false, reason: "Lütfen tek kullanımlık şifreyi girin." };
-      }
+      if (!code) return { ok: false, reason: "Lütfen tek kullanımlık şifreyi girin." };
 
       const validList = HANDLER_CODES.map(c => c.toUpperCase());
       if (!validList.includes(code)) {
@@ -1007,126 +1378,168 @@
       return false;
     }
 
-    function saveState() {
+    function persistStore() {
       try {
-        sessionStorage.setItem(STATE_KEY, JSON.stringify({
-          stage: state.stage,
-          gameId: state.gameId,
-          amount: state.amount
+        sessionStorage.setItem(STORE_KEY, JSON.stringify({
+          stage: store.stage,
+          gameId: store.gameId,
+          amount: store.amount,
+          view: store.view,
+          ftdIdx: store.ftdIdx,
+          rdpIdx: store.rdpIdx,
+          tracking: store.tracking
         }));
       } catch (_) {}
     }
 
-    function loadState() {
+    function hydrateStore() {
       try {
-        const raw = sessionStorage.getItem(STATE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (_) {
-        return null;
+        const sVal = sessionStorage.getItem(SOUND_KEY);
+        if (sVal === "0") store.soundEnabled = false;
+        if (sVal === "1") store.soundEnabled = true;
+      } catch (_) {}
+
+      try {
+        const raw = sessionStorage.getItem(STORE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p.stage === "ftd" || p.stage === "rdp") store.stage = p.stage;
+        if (GAMES.some(g => g.id === p.gameId)) store.gameId = p.gameId;
+        if (Number(p.amount) >= 500) store.amount = Number(p.amount);
+        if (Number(p.view) >= 1 && Number(p.view) <= 3) store.view = Number(p.view);
+        if (typeof p.ftdIdx === "number") store.ftdIdx = p.ftdIdx;
+        if (typeof p.rdpIdx === "number") store.rdpIdx = Math.min(9, Math.max(0, p.rdpIdx));
+        if (p.tracking && typeof p.tracking === "object") store.tracking = p.tracking;
+      } catch (_) {}
+    }
+
+    function emitTelemetry(eventName, extra = {}) {
+      const payload = {
+        event: eventName,
+        session_id: SESSION_ID,
+        ts: new Date().toISOString(),
+        geo: "TR",
+        currency: "TRY",
+        stage: store.stage,
+        game: store.gameId,
+        amount: store.amount,
+        rdp_step: store.stage === "rdp" ? store.rdpIdx + 1 : null,
+        ...store.tracking,
+        ...extra
+      };
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(payload);
+      if (typeof window.fbq === "function") {
+        window.fbq("trackCustom", eventName, payload);
+      }
+
+      if (TELEMETRY_WEBHOOK_URL) {
+        try {
+          const body = JSON.stringify(payload);
+          if (navigator.sendBeacon) navigator.sendBeacon(TELEMETRY_WEBHOOK_URL, body);
+          else fetch(TELEMETRY_WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
+        } catch (_) {}
       }
     }
 
-    function logEvent(name, data = {}) {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: name, ...data });
-      if (typeof window.fbq === "function") {
-        window.fbq("trackCustom", name, data);
-      }
+    function vibrateDevice(ms = 25) {
+      try { if (navigator.vibrate) navigator.vibrate(ms); } catch (_) {}
     }
 
     function getActiveGame() {
-      return GAMES.find(g => g.id === state.gameId) || GAMES[0];
+      return GAMES.find(g => g.id === store.gameId) || GAMES[0];
     }
 
     function isRdpLocked() {
-      return state.stage === "rdp" && !state.unlocked;
+      return store.stage === "rdp" && !store.unlocked;
     }
 
-    function showGateError(msg) {
-      const err = document.getElementById("gate-err");
-      err.textContent = msg;
-      err.classList.add("show");
+    function dispatch(action) {
+      playClickSound();
+      if (action.type === "SET_STAGE") {
+        store.stage = action.stage === "rdp" ? "rdp" : "ftd";
+        store.ftdIdx = 0;
+        store.rdpIdx = 0;
+        document.getElementById("lock-err").classList.remove("show");
+        if (isRdpLocked() && store.view > 1) store.view = 1;
+        persistStore();
+        renderAll();
+        emitTelemetry("stage_changed");
+      } else if (action.type === "SELECT_GAME") {
+        store.gameId = action.gameId;
+        store.ftdIdx = 0;
+        store.rdpIdx = 0;
+        persistStore();
+        renderAll();
+        emitTelemetry("game_selected");
+      } else if (action.type === "SELECT_AMOUNT") {
+        store.amount = Math.max(500, Number(action.amount) || 500);
+        persistStore();
+        renderAll();
+        emitTelemetry("amount_selected");
+      } else if (action.type === "NAVIGATE") {
+        const nextView = Number(action.view);
+        if (nextView < 1 || nextView > 3) return;
+        if (nextView > 1 && isRdpLocked()) {
+          const inp = document.getElementById("lock-input");
+          if (inp) inp.focus();
+          return;
+        }
+        store.view = nextView;
+        persistStore();
+        renderViews();
+        emitTelemetry("view_entered", { view: nextView });
+      }
     }
 
-    function verifyRdpPass() {
-      const inp = document.getElementById("gate-input");
-      const err = document.getElementById("gate-err");
+    function submitCode() {
+      const inp = document.getElementById("lock-input");
+      const err = document.getElementById("lock-err");
       const res = consumeCodeIfValid(inp.value);
 
       if (res.ok) {
-        state.unlocked = true;
+        store.unlocked = true;
         err.classList.remove("show");
         inp.value = "";
-        logEvent("rdp_one_time_code_used", { game: state.gameId, amount: state.amount });
+        vibrateDevice(30);
         renderAll();
+        emitTelemetry("rdp_code_activated", { used_code: res.code });
+        triggerJackpot({
+          badge: "RDP AÇILDI",
+          game: `${getActiveGame().name} • 10 Sinyal`,
+          who: "VIP Seri Aktif",
+          prize: `${store.amount} ₺`
+        }, true);
       } else {
-        showGateError(res.reason);
+        beep(240, 0.18, "sawtooth", 0, 0.14);
+        err.textContent = res.reason;
+        err.classList.add("show");
         inp.focus();
-        logEvent("rdp_code_rejected", { reason: res.reason });
+        emitTelemetry("rdp_code_denied", { reason: res.reason });
       }
     }
 
-    function navigateView(targetView) {
-      if (targetView < 1 || targetView > 3) return;
-      if (targetView > 1 && isRdpLocked()) {
-        const inp = document.getElementById("gate-input");
-        if (inp) inp.focus();
-        return;
-      }
-      state.view = targetView;
-      for (let i = 1; i <= 3; i++) {
-        document.getElementById(`view-${i}`).classList.toggle("active", i === targetView);
-        document.getElementById(`dock-${i}`).classList.toggle("active", i === targetView);
-      }
-      if (targetView === 2) renderTerminal();
-      if (targetView === 3) renderAccessView();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function switchStage(newStage) {
-      state.stage = newStage === "rdp" ? "rdp" : "ftd";
-      state.ftdIdx = 0;
-      state.rdpIdx = 0;
-      document.getElementById("gate-err").classList.remove("show");
-      saveState();
-      if (isRdpLocked() && state.view > 1) {
-        navigateView(1);
-      }
-      renderAll();
-      logEvent("switch_stage", { stage: state.stage });
-    }
-
-    function selectGame(id) {
-      state.gameId = id;
-      state.ftdIdx = 0;
-      state.rdpIdx = 0;
-      saveState();
-      renderAll();
-      logEvent("select_game", { game: id, stage: state.stage });
-    }
-
-    function selectAmount(val) {
-      state.amount = Math.max(500, Number(val) || 500);
-      saveState();
-      renderAll();
-      logEvent("select_amount", { amount: state.amount, stage: state.stage });
-    }
-
-    function buildDynamicSvg(game, signalObj) {
+    function buildSignalSvg(game, obj) {
       if (game.id === "aviator") {
-        const mult = signalObj.mult || "1.65x";
+        const mult = obj.mult || "1.65x";
         return `
-          <svg width="260" height="120" viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="20" y1="100" x2="240" y2="100" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
-            <line x1="20" y1="20" x2="20" y2="100" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
-            <path d="M20 98 C 85 92, 145 62, 218 24" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M20 98 C 85 92, 145 62, 218 24 L 218 100 L 20 100 Z" fill="url(#aviGrad)" opacity="0.28"/>
-            <circle cx="218" cy="24" r="6" fill="#10b981" stroke="#fde047" stroke-width="2"/>
-            <rect x="34" y="20" width="84" height="30" rx="8" fill="#16161d" stroke="#eab308"/>
-            <text x="76" y="40" text-anchor="middle" fill="#fde047" font-size="15" font-weight="900">${mult}</text>
+          <svg width="260" height="122" viewBox="0 0 260 122" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="22" y1="100" x2="238" y2="100" stroke="rgba(34,211,238,0.28)" stroke-width="1.5"/>
+            <line x1="22" y1="18" x2="22" y2="100" stroke="rgba(34,211,238,0.28)" stroke-width="1.5"/>
+            <path d="M22 98 C 85 92, 148 60, 216 22" stroke="url(#vLine)" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M22 98 C 85 92, 148 60, 216 22 L 216 100 L 22 100 Z" fill="url(#vArea)" opacity="0.32"/>
+            <circle cx="216" cy="22" r="7" fill="#fbbf24" stroke="#ec4899" stroke-width="2.5"/>
+            <rect x="36" y="18" width="88" height="32" rx="8" fill="#10162b" stroke="#22d3ee"/>
+            <text x="80" y="39" text-anchor="middle" fill="#fde047" font-size="15" font-weight="900">${mult}</text>
             <defs>
-              <linearGradient id="aviGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#eab308"/>
+              <linearGradient id="vLine" x1="22" y1="98" x2="216" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22d3ee"/>
+                <stop offset="55%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#fbbf24"/>
+              </linearGradient>
+              <linearGradient id="vArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#22d3ee"/>
                 <stop offset="100%" stop-color="transparent"/>
               </linearGradient>
             </defs>
@@ -1135,126 +1548,173 @@
       }
 
       if (game.id === "mines") {
-        const safeSet = new Set(signalObj.cells || [0, 1, 5]);
-        let rects = "";
+        const safeSet = new Set(obj.cells || [0, 1, 5]);
+        let cells = "";
         for (let i = 0; i < 25; i++) {
           const r = Math.floor(i / 5);
           const c = i % 5;
           const x = 62 + c * 28;
-          const y = 8 + r * 22;
-          const isSafe = safeSet.has(i);
-          rects += `
+          const y = 7 + r * 22;
+          const ok = safeSet.has(i);
+          cells += `
             <rect x="${x}" y="${y}" width="23" height="18" rx="4"
-              fill="${isSafe ? "rgba(16, 185, 129, 0.28)" : "#16161d"}"
-              stroke="${isSafe ? "#10b981" : "rgba(255,255,255,0.12)"}" stroke-width="1.4"/>
-            ${isSafe ? `<circle cx="${x + 11.5}" cy="${y + 9}" r="3.5" fill="#fde047"/>` : ""}
+              fill="${ok ? "rgba(52, 211, 153, 0.28)" : "#10162b"}"
+              stroke="${ok ? "#34d399" : "rgba(168, 85, 247, 0.3)"}" stroke-width="1.4"/>
+            ${ok ? `<circle cx="${x + 11.5}" cy="${y + 9}" r="3.8" fill="#fbbf24"/>` : ""}
           `;
         }
-        return `<svg width="260" height="124" viewBox="0 0 260 124" fill="none" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+        return `<svg width="260" height="124" viewBox="0 0 260 124" fill="none" xmlns="http://www.w3.org/2000/svg">${cells}</svg>`;
       }
 
       if (game.id === "apple") {
-        const colLabel = signalObj.col || "SOL";
+        const col = obj.col || "SOL";
         return `
-          <svg width="260" height="120" viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="30" y="18" width="56" height="34" rx="8" fill="${colLabel.startsWith("SOL") ? "rgba(16,185,129,0.25)" : "#16161d"}" stroke="${colLabel.startsWith("SOL") ? "#10b981" : "rgba(255,255,255,0.14)"}"/>
-            <rect x="102" y="18" width="56" height="34" rx="8" fill="${colLabel.startsWith("ORTA") ? "rgba(16,185,129,0.25)" : "#16161d"}" stroke="${colLabel.startsWith("ORTA") ? "#10b981" : "rgba(255,255,255,0.14)"}"/>
-            <rect x="174" y="18" width="56" height="34" rx="8" fill="${colLabel.startsWith("SAĞ") ? "rgba(16,185,129,0.25)" : "#16161d"}" stroke="${colLabel.startsWith("SAĞ") ? "#10b981" : "rgba(255,255,255,0.14)"}"/>
-            <text x="58" y="39" text-anchor="middle" fill="#fafafa" font-size="11" font-weight="800">SOL</text>
-            <text x="130" y="39" text-anchor="middle" fill="#fafafa" font-size="11" font-weight="800">ORTA</text>
-            <text x="202" y="39" text-anchor="middle" fill="#fafafa" font-size="11" font-weight="800">SAĞ</text>
-            <rect x="30" y="68" width="200" height="32" rx="8" fill="rgba(234,179,8,0.14)" stroke="#eab308"/>
-            <text x="130" y="88" text-anchor="middle" fill="#fde047" font-size="12" font-weight="800">ROTA: ${colLabel}</text>
+          <svg width="260" height="122" viewBox="0 0 260 122" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="16" width="56" height="34" rx="8" fill="${col.startsWith("SOL") ? "rgba(52,211,153,0.26)" : "#10162b"}" stroke="${col.startsWith("SOL") ? "#34d399" : "rgba(34,211,238,0.28)"}"/>
+            <rect x="102" y="16" width="56" height="34" rx="8" fill="${col.startsWith("ORTA") ? "rgba(52,211,153,0.26)" : "#10162b"}" stroke="${col.startsWith("ORTA") ? "#34d399" : "rgba(34,211,238,0.28)"}"/>
+            <rect x="174" y="16" width="56" height="34" rx="8" fill="${col.startsWith("SAĞ") ? "rgba(52,211,153,0.26)" : "#10162b"}" stroke="${col.startsWith("SAĞ") ? "#34d399" : "rgba(34,211,238,0.28)"}"/>
+            <text x="58" y="37" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">SOL</text>
+            <text x="130" y="37" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">ORTA</text>
+            <text x="202" y="37" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">SAĞ</text>
+            <rect x="30" y="66" width="200" height="34" rx="8" fill="rgba(168,85,247,0.2)" stroke="#a855f7"/>
+            <text x="130" y="87" text-anchor="middle" fill="#fde047" font-size="12" font-weight="900">ROTA: ${col}</text>
           </svg>
         `;
       }
 
-      const cx = signalObj.cx || 28;
-      const cy = signalObj.cy || 26;
-      const spot = signalObj.spot || "SOL ÜST";
+      const cx = obj.cx || 28;
+      const cy = obj.cy || 26;
+      const spot = obj.spot || "SOL ÜST";
       return `
-        <svg width="260" height="120" viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(70, 8)">
-            <rect x="6" y="8" width="108" height="58" rx="6" stroke="#a1a1aa" stroke-width="2.5"/>
-            <line x1="60" y1="92" x2="${cx}" y2="${cy}" stroke="#eab308" stroke-width="2.5" stroke-dasharray="4 4"/>
-            <circle cx="${cx}" cy="${cy}" r="8" fill="#10b981" stroke="#fde047" stroke-width="2"/>
-            <circle cx="60" cy="94" r="6" fill="#fafafa"/>
+        <svg width="260" height="122" viewBox="0 0 260 122" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(70, 6)">
+            <rect x="6" y="8" width="108" height="58" rx="6" fill="#10162b" stroke="#22d3ee" stroke-width="2"/>
+            <line x1="60" y1="92" x2="${cx}" y2="${cy}" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4 4"/>
+            <circle cx="${cx}" cy="${cy}" r="8" fill="#34d399" stroke="#fbbf24" stroke-width="2"/>
+            <circle cx="60" cy="94" r="5.5" fill="#f8fafc"/>
           </g>
-          <text x="130" y="114" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">HEDEF: ${spot}</text>
+          <text x="130" y="114" text-anchor="middle" fill="#fde047" font-size="11" font-weight="900">HEDEF: ${spot}</text>
         </svg>
       `;
     }
 
     function renderTerminal() {
       const game = getActiveGame();
-      document.getElementById("term-game-info").textContent = `${game.name.toUpperCase()} • ${state.amount} ₺`;
+      document.getElementById("sig-game-meta").textContent = `${game.name.toUpperCase()} • ${store.amount} ₺`;
+      document.getElementById("sig-loc").textContent = `${game.findHint} • Bakiye: ${store.amount} ₺`;
 
-      const meter = document.getElementById("rdp-meter");
-      const milestone = document.getElementById("alert-milestone");
-      const nextBtn = document.getElementById("next-signal-btn");
+      const bar = document.getElementById("rdp-bar");
+      const milestone = document.getElementById("milestone-card");
+      const btn = document.getElementById("sig-action-btn");
 
-      if (state.stage === "ftd") {
-        meter.classList.remove("show");
+      if (store.stage === "ftd") {
+        bar.classList.remove("show");
         milestone.classList.remove("show");
-        const item = game.ftd[state.ftdIdx % game.ftd.length];
-        document.getElementById("term-header-sub").textContent = "İlk yatırım (min. 500 ₺) öncesi örnek sinyal ön izlemesi";
-        document.getElementById("term-counter-badge").textContent = `Ön İzleme ${state.ftdIdx + 1}/2`;
-        document.getElementById("term-canvas").innerHTML = buildDynamicSvg(game, item);
-        document.getElementById("term-signal-title").textContent = item.title;
-        document.getElementById("term-signal-desc").textContent = item.desc;
-        nextBtn.textContent = "Diğer Ön İzleme Kartını Gör ↻";
+        const item = game.ftd[store.ftdIdx % game.ftd.length];
+        document.getElementById("sig-header-sub").textContent = "İlk yatırım (min. 500 ₺) öncesi örnek sinyal ön izlemesi";
+        document.getElementById("sig-counter-pill").textContent = `Ön İzleme ${store.ftdIdx + 1}/2`;
+        document.getElementById("sig-stage").innerHTML = buildSignalSvg(game, item);
+        document.getElementById("sig-title").textContent = item.title;
+        document.getElementById("sig-desc").textContent = item.desc;
+        btn.textContent = store.simulating ? "Radar Taranıyor..." : "Diğer Ön İzleme Kartını Tara ↻";
         return;
       }
 
-      meter.classList.add("show");
-      const num = state.rdpIdx + 1;
-      const item = game.rdp[state.rdpIdx];
+      bar.classList.add("show");
+      const num = store.rdpIdx + 1;
+      const item = game.rdp[store.rdpIdx];
 
-      document.getElementById("term-header-sub").textContent = "RDP VIP • Tek kullanımlık şifre ile 10 sinyal aktif";
-      document.getElementById("term-counter-badge").textContent = `RDP ${num} / 10`;
-      document.getElementById("meter-step").textContent = `Sinyal ${num} / 10`;
-      document.getElementById("meter-fill").style.width = `${num * 10}%`;
+      document.getElementById("sig-header-sub").textContent = "RDP • Tek kullanımlık şifre ile 10 sinyal aktif";
+      document.getElementById("sig-counter-pill").textContent = `RDP ${num} / 10`;
+      document.getElementById("rdp-count-txt").textContent = `Sinyal ${num} / 10`;
+      document.getElementById("rdp-fill").style.width = `${num * 10}%`;
 
-      if (num <= 3) document.getElementById("meter-phase").textContent = "Aşama 1 / 3 • Başlangıç";
-      else if (num <= 7) document.getElementById("meter-phase").textContent = "Aşama 2 / 3 • Orta Seri";
-      else document.getElementById("meter-phase").textContent = "Aşama 3 / 3 • Final Bloğu";
+      if (num <= 3) document.getElementById("rdp-phase-txt").textContent = "Aşama 1 / 3 • Başlangıç";
+      else if (num <= 7) document.getElementById("rdp-phase-txt").textContent = "Aşama 2 / 3 • Orta Seri";
+      else document.getElementById("rdp-phase-txt").textContent = "Aşama 3 / 3 • Final Bloğu";
 
-      document.getElementById("term-canvas").innerHTML = buildDynamicSvg(game, item);
-      document.getElementById("term-signal-title").textContent = item.title;
-      document.getElementById("term-signal-desc").textContent = item.desc;
+      document.getElementById("sig-stage").innerHTML = buildSignalSvg(game, item);
+      document.getElementById("sig-title").textContent = item.title;
+      document.getElementById("sig-desc").textContent = item.desc;
 
       if (num === 5) {
         milestone.classList.add("show");
-        document.getElementById("milestone-head").textContent = "🔥 5 / 10 Sinyal Tamamlandı!";
-        document.getElementById("milestone-body").textContent = "Serinin yarısına geldiniz. Kalan 5 sinyali açabilir veya bakiyenizi güçlendirip sonraki RDP döngüsüne hazırlanabilirsiniz.";
+        document.getElementById("milestone-title").textContent = "5 / 10 Sinyal Tamamlandı";
+        document.getElementById("milestone-desc").textContent = "Serinin yarısına geldiniz. Kalan 5 sinyali açabilir veya sonraki RDP adımı için hazırlanabilirsiniz.";
       } else if (num === 10) {
         milestone.classList.add("show");
-        document.getElementById("milestone-head").textContent = "🏆 10 / 10 RDP Serisi Tamamlandı!";
-        document.getElementById("milestone-body").textContent = "Bu tek kullanımlık şifreyle 10 sinyali tamamladınız. Yeni 10 sinyal için yeni RDP yatırımı yapıp @mehmet_para'dan yeni tek kullanımlık şifre isteyin.";
+        document.getElementById("milestone-title").textContent = "10 / 10 RDP Serisi Tamamlandı";
+        document.getElementById("milestone-desc").textContent = "Bu tek kullanımlık şifreyle 10 sinyali tamamladınız. Yeni 10 sinyal için yeni RDP yatırımı yapıp @mehmet_para'dan yeni şifre isteyin.";
       } else {
         milestone.classList.remove("show");
       }
 
-      nextBtn.textContent = num < 10
-        ? `Sonraki RDP Sinyalini Aç (${num + 1} / 10) →`
-        : "10/10 Tamamlandı • Yeni RDP Döngüsüne Geç →";
+      if (store.simulating) {
+        btn.textContent = "Radar Taranıyor...";
+      } else if (num < 10) {
+        btn.textContent = `Sonraki RDP Sinyalini Aç (${num + 1} / 10) →`;
+      } else {
+        btn.textContent = "10/10 Tamamlandı • Yeni RDP Döngüsüne Geç →";
+      }
     }
 
-    function advanceSignal() {
-      if (state.stage === "ftd") {
-        state.ftdIdx = (state.ftdIdx + 1) % getActiveGame().ftd.length;
-        renderTerminal();
-        logEvent("preview_ftd", { game: state.gameId });
+    function runRoundSimulation() {
+      if (store.simulating) return;
+
+      if (store.stage === "rdp" && store.rdpIdx >= 9) {
+        playClickSound();
+        dispatch({ type: "NAVIGATE", view: 3 });
         return;
       }
 
-      if (state.rdpIdx < 9) {
-        state.rdpIdx += 1;
+      store.simulating = true;
+      playScanSound();
+      const scan = document.getElementById("scan-bar");
+      const meta = document.getElementById("sig-status-meta");
+      const btn = document.getElementById("sig-action-btn");
+      scan.classList.add("active");
+      meta.textContent = "⟳ RADAR ANALİZİ";
+      meta.style.color = "#fde047";
+      btn.disabled = true;
+
+      setTimeout(() => {
+        if (store.stage === "ftd") {
+          store.ftdIdx = (store.ftdIdx + 1) % getActiveGame().ftd.length;
+          emitTelemetry("ftd_preview_cycled");
+          playReadySound();
+        } else if (store.rdpIdx < 9) {
+          store.rdpIdx += 1;
+          const nextNum = store.rdpIdx + 1;
+          if (nextNum === 5) {
+            emitTelemetry("rdp_halfway_5_of_10");
+            triggerJackpot({
+              badge: "5 / 10 SERİ",
+              game: `${getActiveGame().name} • RDP`,
+              who: "Yarı Seri Hedefi",
+              prize: `+${(store.amount * 3.4).toLocaleString("tr-TR")} ₺`
+            }, true);
+          } else if (nextNum === 10) {
+            emitTelemetry("rdp_completed_10_of_10");
+            triggerJackpot({
+              badge: "JACKPOT 10/10",
+              game: `${getActiveGame().name} • RDP`,
+              who: "Seri Tamamlandı",
+              prize: `+${(store.amount * 6.8).toLocaleString("tr-TR")} ₺`
+            }, true);
+          } else {
+            playReadySound();
+          }
+          emitTelemetry("rdp_signal_opened", { signal_index: nextNum });
+        }
+        store.simulating = false;
+        scan.classList.remove("active");
+        meta.textContent = "● RADAR HAZIR";
+        meta.style.color = "var(--emerald)";
+        btn.disabled = false;
+        persistStore();
+        vibrateDevice(20);
         renderTerminal();
-        logEvent("advance_rdp_signal", { game: state.gameId, num: state.rdpIdx + 1 });
-      } else {
-        navigateView(3);
-      }
+      }, 340);
     }
 
     function buildRefUrl() {
@@ -1263,121 +1723,142 @@
       p.delete("mode");
       p.delete("key");
       p.delete("pass");
-      p.set("step", state.stage);
-      p.set("game", state.gameId);
-      p.set("amount", String(state.amount));
+      p.set("step", store.stage);
+      p.set("game", store.gameId);
+      p.set("amount", String(store.amount));
+      p.set("sid", SESSION_ID);
       const q = p.toString();
       return q ? `${REF_URL}${REF_URL.includes("?") ? "&" : "?"}${q}` : REF_URL;
     }
 
     function buildSupportMsg() {
       const game = getActiveGame();
-      if (state.stage === "rdp") {
-        return `Selam, RDP devam adımı için ${game.name} (${state.amount} ₺) seçtim. Yeni tek kullanımlık RDP şifresi için bilgi almak istiyorum.`;
+      const extraTag = store.tracking.utm_campaign ? ` [${store.tracking.utm_campaign}]` : "";
+      if (store.stage === "rdp") {
+        return `Selam, RDP devam adımı için ${game.name} (${store.amount} ₺) seçtim. Yeni tek kullanımlık RDP şifresi için bilgi almak istiyorum.${extraTag}`;
       }
-      return `Selam, FTD ilk yatırım (${state.amount} ₺) için ${game.name} seçtim. Yatırım sonrası tek kullanımlık RDP şifresi için yazıyorum.`;
+      return `Selam, FTD ilk yatırım (${store.amount} ₺) için ${game.name} seçtim. Yatırım sonrası tek kullanımlık RDP şifresi için yazıyorum.${extraTag}`;
     }
 
     function renderAccessView() {
-      const isRdp = state.stage === "rdp";
-      document.getElementById("cta-amount-badge").textContent = `${state.amount} ₺ • ${isRdp ? "RDP" : "FTD"}`;
+      const game = getActiveGame();
+      const isRdp = store.stage === "rdp";
+      document.getElementById("cta-pill").textContent = `${store.amount} ₺ • ${isRdp ? "RDP" : "FTD"}`;
 
-      document.getElementById("cta-head").textContent = isRdp
+      document.getElementById("cta-title").textContent = isRdp
         ? "Yeni 10 Sinyal Döngüsü (RDP)"
         : "1. Adım: İlk Yatırım ve RDP Şifresi";
 
-      document.getElementById("cta-desc").textContent = isRdp
+      document.getElementById("cta-sub").textContent = isRdp
         ? "Yeni 10 sinyallik paketi aktif tutmak için devam yatırımınızı tamamlayın."
         : "İlk yatırım (min. 500 ₺) sonrası @mehmet_para size tek kullanımlık RDP şifresini verir.";
 
-      const stepsHtml = isRdp
+      document.getElementById("checklist").innerHTML = isRdp
         ? `
-          <div class="step-row"><span class="step-num">1</span><span>Aşağıdaki bağlantıdan en az <strong>${state.amount} ₺</strong> devam yatırımını (RDP) tamamlayın.</span></div>
-          <div class="step-row"><span class="step-num">2</span><span><strong>@mehmet_para</strong> destek hattına yazarak yeni tek kullanımlık 10 sinyallik şifrenizi alın.</span></div>
+          <div class="step-item"><span class="step-num">1</span><span>Bağlantıdan en az <strong>${store.amount} ₺</strong> devam yatırımını (RDP) tamamlayın ve <strong>${game.name}</strong> oyununu açın (${game.findHint}).</span></div>
+          <div class="step-item"><span class="step-num">2</span><span><strong>@mehmet_para</strong> destek hattına yazarak yeni tek kullanımlık 10 sinyallik şifrenizi alın.</span></div>
         `
         : `
-          <div class="step-row"><span class="step-num">1</span><span>Bağlantıya giderek en az <strong>${state.amount} ₺</strong> ilk yatırımınızı (FTD) gerçekleştirin.</span></div>
-          <div class="step-row"><span class="step-num">2</span><span>Yatırım sonrası <strong>@mehmet_para</strong> hesabına yazarak tek kullanımlık 10 sinyallik RDP şifrenizi alın.</span></div>
+          <div class="step-item"><span class="step-num">1</span><span>Bağlantıdan en az <strong>${store.amount} ₺</strong> ilk yatırımınızı (FTD) yapın ve <strong>${game.name}</strong> oyununu açın (${game.findHint}).</span></div>
+          <div class="step-item"><span class="step-num">2</span><span>Yatırım sonrası <strong>@mehmet_para</strong> hesabına yazarak tek kullanımlık 10 sinyallik RDP şifrenizi alın.</span></div>
         `;
-      document.getElementById("steps-list").innerHTML = stepsHtml;
 
-      const link = document.getElementById("final-ref-link");
-      link.href = buildRefUrl();
-      link.textContent = isRdp ? `RDP Yatırımına Geç (${state.amount} ₺) →` : `İlk Adıma Geç (${state.amount} ₺) →`;
+      const href = buildRefUrl();
+      const ctaBtn = document.getElementById("ref-cta-btn");
+      ctaBtn.href = href;
+      ctaBtn.textContent = isRdp ? `RDP Yatırımına Geç (${store.amount} ₺) →` : `İlk Adıma Geç (${store.amount} ₺) →`;
 
+      document.getElementById("sheet-badge").textContent = `${store.amount} ₺ • ${game.name}`;
+      document.getElementById("sheet-ref-link").href = href;
       document.getElementById("msg-preview").textContent = `"${buildSupportMsg()}"`;
     }
 
+    function renderViews() {
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById(`view-${i}`).classList.toggle("active", i === store.view);
+        document.getElementById(`dock-${i}`).classList.toggle("active", i === store.view);
+      }
+      if (store.view === 2) renderTerminal();
+      if (store.view === 3) renderAccessView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function renderAll() {
-      const isRdp = state.stage === "rdp";
+      const game = getActiveGame();
+      const isRdp = store.stage === "rdp";
 
-      document.getElementById("header-stage-sub").textContent = isRdp ? "RDP VIP • Tek Kullanımlık Seri" : "FTD • Başlangıç Erişimi";
-      const deepBanner = document.getElementById("deep-banner");
-      const segCtrl = document.getElementById("segment-control");
+      const soundBtn = document.getElementById("btn-sound");
+      soundBtn.textContent = store.soundEnabled ? "🔊 Ses" : "🔇 Kapalı";
+      soundBtn.classList.toggle("muted", !store.soundEnabled);
 
+      document.getElementById("header-geo").textContent = isRdp ? "TR • RDP 10 Sinyal • AKTİF" : "TR • TRY (₺) • AKTİF";
+
+      const banner = document.getElementById("deep-banner");
+      const tabs = document.getElementById("stage-tabs");
       if (isLockedByUrl) {
-        segCtrl.classList.add("hidden");
-        deepBanner.classList.add("show");
-        document.getElementById("deep-banner-text").textContent = isRdp ? "Özel Devam Serisi Aktif" : "Yeni Üye Başlangıç Akışı";
-        document.getElementById("deep-banner-tag").textContent = isRdp ? "RDP • 10 SİNYAL" : "FTD • MİN 500 ₺";
+        tabs.classList.add("hidden");
+        banner.classList.add("show");
+        document.getElementById("deep-banner-text").textContent = isRdp ? "Devam Serisi Aktif" : "Yeni Üye Başlangıç Akışı";
+        document.getElementById("deep-banner-chip").textContent = isRdp ? "RDP • 10 SİNYAL" : "FTD • MİN 500 ₺";
       } else {
-        segCtrl.classList.remove("hidden");
-        deepBanner.classList.remove("show");
+        tabs.classList.remove("hidden");
+        banner.classList.remove("show");
       }
 
-      document.getElementById("seg-ftd").classList.toggle("active", !isRdp);
-      document.getElementById("seg-rdp").classList.toggle("active", isRdp);
-      document.getElementById("seg-rdp").textContent = state.unlocked ? "Devam Serisi (RDP ✓)" : "Devam Serisi (RDP 🔒)";
+      document.getElementById("tab-ftd").classList.toggle("active", !isRdp);
+      document.getElementById("tab-rdp").classList.toggle("active", isRdp);
+      document.getElementById("tab-rdp").textContent = store.unlocked ? "Devam Serisi (RDP ✓)" : "Devam Serisi (RDP 🔒)";
 
-      const gate = document.getElementById("rdp-gate");
+      const lockCard = document.getElementById("lock-card");
       const cfgCard = document.getElementById("config-card");
       if (isRdpLocked()) {
-        gate.style.display = "flex";
+        lockCard.style.display = "flex";
         cfgCard.style.display = "none";
       } else {
-        gate.style.display = "none";
+        lockCard.style.display = "none";
         cfgCard.style.display = "flex";
       }
 
-      document.getElementById("config-subtitle").textContent = isRdp
+      document.getElementById("config-sub").textContent = isRdp
         ? "10 sinyallik devam serisi için oyun ve bütçe seçin"
         : "İlk yatırım (min. 500 ₺) sonrası @mehmet_para ile tek kullanımlık RDP şifresi açılır";
-      document.getElementById("slot-badge").textContent = isRdp ? "10 Sinyal Paketi" : "4 / 12 Slot";
+      document.getElementById("slot-pill").textContent = isRdp ? "10 Sinyal Paketi" : "4 / 12 Slot";
 
-      document.getElementById("games-matrix").innerHTML = GAMES.map(g => `
-        <button class="game-tile ${g.id === state.gameId ? "active" : ""}" onclick="selectGame('${g.id}')">
-          <div class="tile-top">
-            <span class="tile-icon">${g.icon}</span>
-            <span class="tile-tag">${g.tag}</span>
+      document.getElementById("games-grid").innerHTML = GAMES.map(g => `
+        <button class="game-tile ${g.id === store.gameId ? "active" : ""}" onclick="dispatch({ type: 'SELECT_GAME', gameId: '${g.id}' })">
+          <div class="g-top">
+            <span class="g-ico">${g.icon}</span>
+            <span class="g-tag">${g.tag}</span>
           </div>
-          <div class="tile-name">${g.name}</div>
-          <div class="tile-desc">${g.desc}</div>
+          <div class="g-name">${g.name}</div>
+          <div class="g-sub">${g.sub}</div>
+          <div class="g-find">${g.findHint}</div>
         </button>
       `).join("");
 
-      document.getElementById("dep-value").textContent = `${state.amount} ₺`;
-      document.getElementById("dep-pills").innerHTML = AMOUNTS.map(val => `
-        <button class="dep-btn ${val === state.amount ? "active" : ""}" onclick="selectAmount(${val})">${val} ₺</button>
+      document.getElementById("budget-amount").textContent = `${store.amount} ₺`;
+      document.getElementById("amount-row").innerHTML = AMOUNTS.map(val => `
+        <button class="amt-btn ${val === store.amount ? "active" : ""}" onclick="dispatch({ type: 'SELECT_AMOUNT', amount: ${val} })">${val} ₺</button>
       `).join("");
 
-      const steps = state.amount >= 2000 ? 5 : 4;
-      const perStep = Math.round(state.amount / steps);
-      document.getElementById("plan-name").textContent = isRdp ? "RDP 10 Sinyal Planı" : "FTD Dengeli Başlangıç";
-      document.getElementById("plan-math").textContent = `${steps} adım × ${perStep} ₺`;
+      const steps = store.amount >= 2000 ? 5 : 4;
+      const baseStep = Math.round((store.amount * 0.75) / steps);
+      const reserve = store.amount - baseStep * steps;
+      document.getElementById("m-step").textContent = `${baseStep} ₺`;
+      document.getElementById("m-reserve").textContent = `${reserve} ₺`;
+      document.getElementById("m-target").textContent = game.target;
 
+      renderViews();
       renderTerminal();
       renderAccessView();
     }
 
     function rotateFeed() {
-      const entry = WINNERS_FEED[feedIndex % WINNERS_FEED.length];
-      const info = document.getElementById("ticker-info");
-      info.innerHTML = `
-        <span class="ticker-user">${entry.user}</span>
-        <span class="ticker-meta">${entry.meta}</span>
-      `;
-      document.getElementById("ticker-amount").textContent = entry.win;
-      feedIndex += 1;
+      const item = FEED_ITEMS[feedIdx % FEED_ITEMS.length];
+      document.getElementById("feed-who").textContent = item.who;
+      document.getElementById("feed-sub").textContent = item.sub;
+      document.getElementById("feed-gain").textContent = item.gain;
+      feedIdx += 1;
     }
 
     function tickClock() {
@@ -1387,47 +1868,68 @@
       clockSec = clockSec > 0 ? clockSec - 1 : 299;
     }
 
-    function handleRefClick() {
-      const url = buildRefUrl();
-      logEvent("click_ref_cta", { stage: state.stage, game: state.gameId, amount: state.amount, url });
+    function onRefClick() {
+      playClickSound();
+      emitTelemetry("cta_ref_clicked", { ref_url: buildRefUrl() });
     }
 
-    function copySupportText() {
+    function copyAndGoSupport() {
+      playReadySound();
       const msg = buildSupportMsg();
       navigator.clipboard?.writeText(msg).catch(() => {});
-      const btn = document.getElementById("copy-pill");
+      const btn = document.getElementById("copy-btn");
       btn.textContent = "Kopyalandı!";
       setTimeout(() => { btn.textContent = "Kopyala & Yaz"; }, 2000);
-      logEvent("copy_support_msg", { stage: state.stage, game: state.gameId, amount: state.amount });
+      emitTelemetry("support_copied_and_opened", { support: "@mehmet_para" });
       window.open(SUPPORT_URL, "_blank", "noopener,noreferrer");
     }
 
-    state.unlocked = initUnlock();
-    const saved = loadState();
-    if (saved) {
-      if (GAMES.some(g => g.id === saved.gameId)) state.gameId = saved.gameId;
-      if (Number(saved.amount) >= 500) state.amount = Number(saved.amount);
-      if (saved.stage === "rdp" || saved.stage === "ftd") state.stage = saved.stage;
+    function openSheetOnce() {
+      if (store.view === 3 && !store.sheetShown) {
+        store.sheetShown = true;
+        document.getElementById("sheet-backdrop").classList.add("show");
+        emitTelemetry("retention_sheet_shown");
+      }
     }
 
-    if (isLockedByUrl) state.stage = lockedStage;
+    function closeSheet() {
+      document.getElementById("sheet-backdrop").classList.remove("show");
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && store.view === 3) {
+        store.sheetShown = false;
+      } else if (!document.hidden && store.view === 3 && !store.sheetShown) {
+        openSheetOnce();
+      }
+    });
+
+    store.tracking = extractTracking();
+    hydrateStore();
+    store.unlocked = initUnlock();
+
+    if (isLockedByUrl) store.stage = lockedStage;
 
     const pGame = (urlParams.get("game") || "").toLowerCase();
-    if (GAMES.some(g => g.id === pGame)) state.gameId = pGame;
+    if (GAMES.some(g => g.id === pGame)) store.gameId = pGame;
 
     const pAmount = Number(urlParams.get("amount"));
-    if (pAmount >= 500) state.amount = pAmount;
+    if (pAmount >= 500) store.amount = pAmount;
 
+    const pStep = Number(urlParams.get("step"));
+    if (pStep >= 1 && pStep <= 3 && !isRdpLocked()) store.view = pStep;
+
+    persistStore();
     rotateFeed();
     setInterval(rotateFeed, 3500);
     tickClock();
     setInterval(tickClock, 1000);
     renderAll();
 
-    const pStep = Number(urlParams.get("step"));
-    if (pStep >= 1 && pStep <= 3 && !isRdpLocked()) {
-      navigateView(pStep);
-    }
+    setTimeout(() => triggerJackpot(null, false), 1200);
+    setInterval(() => triggerJackpot(null, false), JACKPOT_EVERY_MS);
+
+    emitTelemetry("platform_boot");
   </script>
 </body>
 </html>
